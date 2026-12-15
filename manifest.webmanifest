@@ -1,0 +1,9 @@
+{
+  "name": "Batter Route Monitor",
+  "short_name": "Batter Route",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f7b4a",
+  "theme_color": "#0f7b4a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

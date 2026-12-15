@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f7b4a">
+  <title>Admin - Batter Route Monitor</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="bm-nav">
+  <div class="container-xl d-flex align-items-center justify-content-between py-2">
+    <div class="d-flex align-items-center gap-2">
+      <span class="bm-avatar"><i class="bi bi-speedometer2"></i></span>
+      <div class="lh-sm"><div class="brand">Admin Monitor</div><small id="co"></small></div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <small class="d-none d-md-inline" id="updated"></small>
+      <button class="btn btn-sm btn-outline-light" id="logoutBtn"><i class="bi bi-box-arrow-right"></i> Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container-xl py-3">
+  <!-- filters -->
+  <div class="bm-card p-3 mb-3">
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-3"><label class="form-label small text-secondary mb-1">From</label><input type="date" id="from" class="form-control"></div>
+      <div class="col-6 col-md-3"><label class="form-label small text-secondary mb-1">To</label><input type="date" id="to" class="form-control"></div>
+      <div class="col-12 col-md-6 d-flex gap-2 flex-wrap">
+        <button class="btn btn-outline-primary" data-range="today">Today</button>
+        <button class="btn btn-outline-primary" data-range="week">7 days</button>
+        <button class="btn btn-outline-primary" data-range="month">This month</button>
+        <button class="btn btn-primary ms-auto" id="refresh"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        <button class="btn btn-outline-secondary" id="csv"><i class="bi bi-download"></i> CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row g-2 mb-3" id="kpis"></div>
+
+  <div class="row g-3">
+    <div class="col-xl-4">
+      <div class="bm-card p-3 mb-3">
+        <div class="card-title d-flex justify-content-between"><span><i class="bi bi-broadcast me-1"></i> Live vehicles</span><span class="badge badge-live" id="liveCount">0 on route</span></div>
+        <div id="ovMap" class="map-box"></div>
+      </div>
+      <div class="bm-card p-3">
+        <div class="card-title"><i class="bi bi-people me-1"></i> Driver summary</div>
+        <div class="table-responsive"><table class="table table-sm mb-0" id="drvTable"></table></div>
+      </div>
+    </div>
+    <div class="col-xl-8">
+      <div class="bm-card p-3">
+        <div class="card-title"><i class="bi bi-list-check me-1"></i> Trips</div>
+        <div class="table-responsive"><table class="table table-hover align-middle mb-0" id="tripTable"></table></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- trip detail -->
+<div class="modal fade" id="tripModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="mTitle">Trip</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body bg-light">
+    <div id="dMap" class="map-box sm mb-3"></div>
+    <div id="mBody"></div>
+  </div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
